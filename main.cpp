@@ -11,7 +11,8 @@
 int InputInteger();
 void VectorInput(std::vector<std::vector<int>> &InPuddles);
 int solution(int m, int n, std::vector<std::vector<int>> puddles);
-void PrintVector(std::vector<std::vector<int>> &Intriangle);
+void PrintVector(std::vector<std::vector<int>> &InPuddles);
+void ZeroInitMap(int** InMap, int x, int y);
 
 int main()
 {
@@ -62,23 +63,50 @@ void VectorInput(std::vector<std::vector<int>> &InPuddles)
 
 int solution(int m, int n, std::vector<std::vector<int>> puddles)
 {
-    std::cout << m << " | " << n << std::endl;
-    PrintVector(puddles);
+    int** Map = NULL;
+    Map = new int*[(n+1)];
+    for (int i = 0; i < (n+1); i++)
+    {
+        Map[i] = new int[(m + 1)];
+    }
+
+    ZeroInitMap(Map, m+1, n+1);
+
+    for (int i = 0; i < n+1; i++)
+    {
+        for (int j = 0; j < m+1; j++)
+        {
+            std::cout << Map[i][j];
+        }
+        std::cout << std::endl;
+    }
+
     return 0;
 }
 
 
 
-void PrintVector(std::vector<std::vector<int>> &Intriangle)
+void PrintVector(std::vector<std::vector<int>> & InPuddles)
 {
-    int y = Intriangle.size();
+    int y = InPuddles.size();
     for (int i = 0; i < y; i++)
     {
-        int x = Intriangle[i].size();
+        int x = InPuddles[i].size();
         for (int j = 0; j < x; j++)
         {
-            std::cout << Intriangle[i][j];
+            std::cout << InPuddles[i][j];
         }
         std::cout << std::endl;
+    }
+}
+
+void ZeroInitMap(int** InMap, int x, int y)
+{
+    for (int i = 0; i < y; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            InMap[i][j] = 0;
+        }
     }
 }
