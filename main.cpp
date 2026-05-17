@@ -1,7 +1,9 @@
-//프로그래머스 : 정수 삼각형 (Lv. 3)
+//프로그래머스 : 등굣길 (Lv. 3)
 //
 /*
-
+작은 문제 : 내 자리로 올 수 있는 길이 몇개 인가?
+즉 좌측과 위의 값을 더한 값이 내 자리로 올 수 있는 값.
+떠올리지를 못해서 인터넷 확인한 DP 방법
 */
 
 #include <iostream>
@@ -12,7 +14,7 @@ int InputInteger();
 void VectorInput(std::vector<std::vector<int>> &InPuddles);
 int solution(int m, int n, std::vector<std::vector<int>> puddles);
 void PrintVector(std::vector<std::vector<int>> &InPuddles);
-void ZeroInitMap(int** InMap, int x, int y);
+void InitMap(int** InMap, int x, int y, std::vector<std::vector<int>>& InPuddles);
 
 int main()
 {
@@ -70,18 +72,44 @@ int solution(int m, int n, std::vector<std::vector<int>> puddles)
         Map[i] = new int[(m + 1)];
     }
 
-    ZeroInitMap(Map, m+1, n+1);
+    InitMap(Map, m+1, n+1, puddles);
 
-    for (int i = 0; i < n+1; i++)
+    for (int i = 1; i < n+1; i++)
+    {
+        for (int j = 1; j < m+1; j++)
+        {
+            int a = 0;
+            int b = 0;
+            if (i==1 && j==1)
+            {
+                Map[i][j] = 1;
+            }
+            if (Map[i][j] == -1)
+            {
+                continue;
+            }
+            if (Map[i - 1][j] != -1) 
+            {
+                a = Map[i - 1][j];
+            }
+            if (Map[i][j - 1] != -1) 
+            {
+                b = Map[i][j - 1];
+            }
+            Map[i][j] += (a + b) % 1000000007;
+        }
+    }
+
+    /*for (int i = 0; i < n+1; i++)
     {
         for (int j = 0; j < m+1; j++)
         {
             std::cout << Map[i][j];
         }
         std::cout << std::endl;
-    }
+    }*/
 
-    return 0;
+    return Map[n][m];
 }
 
 
@@ -100,7 +128,7 @@ void PrintVector(std::vector<std::vector<int>> & InPuddles)
     }
 }
 
-void ZeroInitMap(int** InMap, int x, int y)
+void InitMap(int** InMap, int x, int y, std::vector<std::vector<int>>& InPuddles)
 {
     for (int i = 0; i < y; i++)
     {
@@ -108,5 +136,10 @@ void ZeroInitMap(int** InMap, int x, int y)
         {
             InMap[i][j] = 0;
         }
+    }
+
+    //물에 잠긴 지역은 -1으로 만든다.
+    for (int i = 0; i < InPuddles.size(); i++) {
+        InMap[InPuddles[i][1]][InPuddles[i][0]] = -1;
     }
 }
